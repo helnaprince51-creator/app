@@ -1,10 +1,9 @@
 const mongoose = require("mongoose");
 
 const rentalSchema = new mongoose.Schema({
-  userId: mongoose.Schema.Types.ObjectId,
-  bookId: mongoose.Schema.Types.ObjectId,
+  user: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  book: { type: mongoose.Schema.Types.ObjectId, ref: "Book" },
   rentedAt: { type: Date, default: Date.now },
-  expiresAt: Date,
   returned: { type: Boolean, default: false }
 });
 
